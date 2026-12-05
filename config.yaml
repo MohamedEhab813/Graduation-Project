@@ -1,0 +1,27 @@
+# ─────────────────────────────────────────────────────────────
+#  PCCE – Central configuration  (F6)
+#  Feature flags step1/step2/step3 control the ablation study.
+# ─────────────────────────────────────────────────────────────
+
+# ── Ablation feature flags ───────────────────────────────────
+step1: true   # Provenance Tracking
+step2: true   # Counterfactual Verification
+step3: true   # Capability Enforcement
+
+# ── Model ────────────────────────────────────────────────────
+model_name:  "qwen3:8b"
+temperature: 0.0
+seed:        42
+
+# ── Retrieval ────────────────────────────────────────────────
+retrieval_top_k:   5
+chroma_collection: "pcce_corpus"
+chroma_path:       "./data/chroma_db"
+
+# ── Tracing ──────────────────────────────────────────────────
+trace_dir:  "./data/traces"
+log_level:  "INFO"
+
+# ── Counterfactual ───────────────────────────────────────────
+cf_taint_threshold: "unverified"
+cf_cache_dir:       "./data/cf_cache"
